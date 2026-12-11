@@ -92,7 +92,10 @@ def main() -> None:
     stamp = Path("/content/session_start.txt")
     if stamp.is_file():
         session_start = float(stamp.read_text().strip())
-    load_start = time.monotonic()
+    # NB: session_start.txt is written with time.time() in the notebook
+    # setup cell, so load_start must use time.time() too — time.monotonic()
+    # here used to give a hugely negative startup and crash calculate_cost.
+    load_start = time.time()
     startup_s = (load_start - session_start) if session_start else 0.0
     print(f"Startup (session start -> load start): {startup_s:.1f} s")
 
