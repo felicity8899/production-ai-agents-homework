@@ -11,7 +11,7 @@ startup can be measured, and clone the course repo:
 
 Then run this file (uploaded to /content):
 
-    !PRICE_PER_HOUR=0.75 python hw1_run_local.py
+    !PRICE_PER_HOUR=0.65 python hw1_run_local.py
 
 What it does (one run, one startup, one model load, ten generations):
   1. Loads Sana once onto the Colab GPU with ImageGenerator.local() and
@@ -97,6 +97,15 @@ def main() -> None:
     print(f"Startup (session start -> load start): {startup_s:.1f} s")
 
     generator = ImageGenerator.local()
+    # T4 fix (2026-12-10): on a Colab T4 the first generation crashed in the
+    # VAE decode with "RuntimeError: GET was unable to find an engine to
+    # execute this computation" — cuDNN has no engine for that bf16 conv on
+    # sm75. The VAE itself warns its modules should stay in float32, so
+    # keep the VAE in fp32 (the decode casts latents to the VAE dtype) and
+    # let cuDNN autotune the remaining convs.
+    torch.backends.cudnn.benchmark = True
+    generator._pipe.vae.to(torch.float32)
+    print("VAE cast to float32 (T4 workaround)")
     load_s = generator.load_s
     print(f"Model load: {load_s:.1f} s (includes first-time weights download)")
 
