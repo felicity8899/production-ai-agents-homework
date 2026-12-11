@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "mode": "local",
+  "startup_s": 785.0376,
+  "ready_wait_s": null,
+  "load_s": 50.7777,
+  "latency_s": [
+    46.0231,
+    12.4803,
+    12.56,
+    12.6839,
+    12.7727,
+    13.0187,
+    13.1734,
+    13.3395,
+    13.4871,
+    13.6409
+  ],
+  "billable_s": null,
+  "billing_basis": "unavailable",
+  "config": {
+    "model": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+    "prompt": "a white flat-faced cat with big round copper eyes, a tiny pink nose and fluffy cream-white fur. <10 scenes>. watercolor storybook illustration, soft painterly texture, no text",
+    "seed": 7,
+    "params": {
+      "width": 512,
+      "height": 512,
+      "num_inference_steps": 20,
+      "guidance_scale": 4.5,
+      "negative_prompt": ""
+    },
+    "scenes": [
+      "sitting in the snow under a starry night sky, gazing through a brass telescope",
+      "sitting on a sunny beach by the sea, a small bucket and spade beside him",
+      "sitting on a cozy living-room sofa beside a sleeping dog",
+      "wearing a tiny red knitted scarf, decorating a Christmas tree with warm fairy lights",
+      "sitting in front of a laptop, learning an online course",
+      "sitting in a garden among tall sunflowers",
+      "wearing a teal spacesuit, sitting on a moon rock with Earth in the dark sky",
+      "sitting at a wooden desk with a stack of books and a teapot",
+      "sitting in a pumpkin patch at autumn sunset",
+      "curled up asleep on a window seat while rain runs down the glass"
+    ]
+  },
+  "env": {
+    "driver": null,
+    "cuda": null,
+    "torch": null,
+    "diffusers": null,
+    "peak_vram_gb": 13.2896512,
+    "gpu": "Tesla T4"
+  },
+  "assets": [
+    {
+      "file": "asset-00.png",
+      "bytes": 467867,
+      "sha256": "f34922eb59744fa1540cb96f1686e71dc234d155ce75f1ef6052e543958ba050"
+    },
+    {
+      "file": "asset-01.png",
+      "bytes": 409693,
+      "sha256": "f18c40475937da5643b17e4399f4985626b872d2e916fa1bcf23e78b74082314"
+    },
+    {
+      "file": "asset-02.png",
+      "bytes": 464514,
+      "sha256": "8f68002328d431b5b1f87af42d0a6c847218612743999f82392bdb4c446770f8"
+    },
+    {
+      "file": "asset-03.png",
+      "bytes": 522797,
+      "sha256": "53e0f81f4b2f005256d505e83cf2c149dd11466fd34a2acc9db9c701cf260c47"
+    },
+    {
+      "file": "asset-04.png",
+      "bytes": 176997,
+      "sha256": "17e8231be3e25db30a4e1e1006349c64aa65dc10288c15454c9e65690a0ad4fc"
+    },
+    {
+      "file": "asset-05.png",
+      "bytes": 519758,
+      "sha256": "38b46e7ef6cc47630044534fa26aaf9106ea43673985d9acd1b53b0cad1f22d9"
+    },
+    {
+      "file": "asset-06.png",
+      "bytes": 390425,
+      "sha256": "6fec64c1e194cb09c64b0c7af2d564c7d4524247a0f188b18717023f3990c356"
+    },
+    {
+      "file": "asset-07.png",
+      "bytes": 448146,
+      "sha256": "f9c708f29a63fde2facb3830f386686d5d6226397e880b1d2a6c7d414b101552"
+    },
+    {
+      "file": "asset-08.png",
+      "bytes": 395973,
+      "sha256": "37e104cacd961033951b3d21aaed353275a91b568b0095bdae095622a5c04dd9"
+    },
+    {
+      "file": "asset-09.png",
+      "bytes": 486582,
+      "sha256": "09676d8d66366a065ae9f4a8651df588bc91ed99bc583cb3deeac6d140c0577b"
+    }
+  ],
+  "status": "completed",
+  "cost": {
+    "price_per_hour_usd": 0.65,
+    "price_basis": "comparable Nebius GPU rate (local Colab run is free)",
+    "median_s": 13.096050000000002,
+    "marginal_compute_usd": 0.002364564583333334,
+    "fixed_run_usd": 0.15091110619580142,
+    "projected_compute_usd_per_asset": {
+      "1": 0.15327567077913476,
+      "10": 0.017455675202913475,
+      "100": 0.003873675645291348,
+      "1000": 0.0025154756895291353
+    },
+    "breakeven_assets": null
+  }
+}

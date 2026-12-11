@@ -41,11 +41,12 @@ Nebius has no T4/L4 GPU, so the projection uses the cheapest comparable Nebius G
 
 ## Results
 
-Run completed 2026-12-10 on a free Google Colab GPU (Tesla T4) — one run: one startup, one model load, ten generations. Run folder `/content/hw1_runs/20261211T033657Z/` (`metrics.json` there).
+Run completed 2026-12-10 on a free Google Colab GPU (Tesla T4) — one run: one startup, one model load, ten generations. Run folder `hw1_runs/20261211T033657Z/` (`metrics.json` there).
 
+- Startup: 785.0 s (session start → load start; includes a few minutes between the setup cell and the run, so on the high side) · Model load: 50.8 s (weights cached from the first attempt; first load with download was 158.3 s) · Peak VRAM: 13.29 GB
 - Per-asset latencies (s): 46.02, 12.48, 12.56, 12.68, 12.77, 13.02, 13.17, 13.34, 13.49, 13.64 — the first asset includes cuDNN warm-up; the other nine sit between 12.5 and 13.6 s
 - Median: **13.10 s** per asset
 - Cost at the comparable Nebius L40S preemptible rate ($0.65/hr): marginal **$0.00236**/asset, fixed run cost $0.1509, projected **$0.0025**/asset at N = 1000 (N = 1: $0.1533, N = 10: $0.0175, N = 100: $0.0039)
 - Actual spend: **$0** (free Colab); the dollar figures are projections at the Nebius rate, as the course FAQ allows for local runs
 
-Notes: the first attempt crashed in the VAE decode (bf16 conv, cuDNN has no engine for it on T4) — fixed by keeping the VAE in float32 and enabling cuDNN benchmark (see commit history). The measured startup + load (835.7 s) includes a few minutes between the setup cell and the run, so the fixed cost is on the high side; it barely moves the N = 1000 projection.
+Notes: the first attempt crashed in the VAE decode (bf16 conv, cuDNN has no engine for it on T4) — fixed by keeping the VAE in float32 and enabling cuDNN benchmark (see commit history). The measured startup includes a few minutes between the setup cell and the run, so the fixed cost is on the high side; it barely moves the N = 1000 projection.
